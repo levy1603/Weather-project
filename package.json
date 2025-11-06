@@ -1,0 +1,12 @@
+{
+  "name": "weather-app",
+  "private": true,
+  "scripts": {
+    "install:all": "npm --prefix server i && npm --prefix client i --no-fund --no-audit || true",
+    "dev": "concurrently -n server,client -c blue,green \"npm --prefix server run dev\" \"npm --prefix client run dev\"",
+    "start": "concurrently -n server,client -c blue,green \"npm --prefix server start\" \"npm --prefix client start\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.0"
+  }
+}
